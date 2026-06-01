@@ -16,3 +16,6 @@ dist/
 
 # Internal / AI session files
 .vscode/
+
+# Claude local settings
+.claude/
