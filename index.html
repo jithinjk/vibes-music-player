@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibes Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Title Bar -->
+    <div class="title-bar">
+        <div class="title-bar-left">
+            <div class="app-title">
+                <i class="fas fa-music"></i>
+                Vibes
+            </div>
+        </div>
+        <div class="title-bar-controls">
+            <button class="title-btn minimize" onclick="electronAPI.minimize()">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button class="title-btn maximize" onclick="electronAPI.maximize()">
+                <i class="fas fa-expand"></i>
+            </button>
+            <button class="title-btn close" onclick="electronAPI.close()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <i class="fas fa-music"></i>
+                    Library
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="url-input-container">
+                    <input type="text" id="urlInput" placeholder="Paste YouTube URL..." class="url-input">
+                    <button id="loadBtn" class="load-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Local Music</h3>
+                <div id="localMusicList" class="local-music-list">
+                    <!-- Local music files will be populated here -->
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Recently Played</h3>
+                <div id="recentList" class="recent-list">
+                    <!-- Recent items will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Toggle Button (when collapsed) -->
+        <div class="sidebar-collapsed-toggle" id="sidebarCollapsedToggle">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+
+        <!-- Player Area -->
+        <div class="player-area">
+            <!-- Video Container -->
+            <div class="video-container">
+                <div id="videoPlayer"></div>
+                <audio id="audioPlayer" preload="metadata"></audio>
+                <div class="video-overlay" id="videoOverlay">
+                    <div class="track-info">
+                        <h2 id="trackTitle">No track loaded</h2>
+                        <p id="trackArtist">Select a YouTube video to get started</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-container">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <span class="time-display" id="currentTime">0:00</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                            <div class="progress-handle" id="progressHandle"></div>
+                            <!-- Loop markers -->
+                            <div class="loop-marker start-marker" id="startMarker"></div>
+                            <div class="loop-marker end-marker" id="endMarker"></div>
+                        </div>
+                    </div>
+                    <span class="time-display" id="totalTime">0:00</span>
+                </div>
+
+                <!-- Main Controls -->
+                <div class="main-controls">
+                    <button class="control-btn" id="loopBtn" title="Toggle Loop">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="control-btn" id="prevBtn" title="Previous">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn play-btn" id="playBtn" title="Play/Pause">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="nextBtn" title="Next">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn" id="shuffleBtn" title="Shuffle">
+                        <i class="fas fa-random"></i>
+                    </button>
+                </div>
+
+                <!-- Volume Control -->
+                <div class="volume-control">
+                    <button class="control-btn" id="volumeBtn">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <div class="volume-slider">
+                        <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loop Controls -->
+            <!-- <div class="loop-controls" id="loopControls">
+                <button class="loop-control-btn" id="setStartBtn">Set Start</button>
+                <button class="loop-control-btn" id="setEndBtn">Set End</button>
+                <button class="loop-control-btn" id="clearLoopBtn">Clear Loop</button>
+            </div> -->
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="app.js"></script>
+</body>
+</html>
